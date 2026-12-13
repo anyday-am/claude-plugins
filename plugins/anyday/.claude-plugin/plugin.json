@@ -1,0 +1,9 @@
+{
+  "name": "anyday",
+  "version": "1.0.0",
+  "description": "Ask Claude what's on: upcoming music, theater, film and exhibitions by city, venue, artist or festival, from Anyday.",
+  "author": { "name": "Anyday", "url": "https://www.anyday.am" },
+  "homepage": "https://www.anyday.am",
+  "repository": "https://github.com/anyday-am/claude-plugins",
+  "keywords": ["shows", "concerts", "events", "theater", "music"]
+}

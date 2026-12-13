@@ -1,0 +1,15 @@
+{
+  "name": "anyday",
+  "owner": { "name": "Anyday", "url": "https://www.anyday.am" },
+  "metadata": { "description": "Anyday's Claude plugins: find shows at the venues Anyday follows." },
+  "plugins": [
+    {
+      "name": "anyday",
+      "source": "./plugins/anyday",
+      "description": "Ask Claude what's on: upcoming music, theater, film and exhibitions by city, venue, artist or festival, from Anyday.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": ["shows", "concerts", "events", "theater", "music", "anyday"]
+    }
+  ]
+}
