@@ -1,0 +1,89 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "anyday",
+  "description": "Find what's on: upcoming music, theater, film and exhibitions by city, venue, artist or festival, from Anyday.",
+  "author": { "name": "Anyday", "url": "https://www.anyday.am" },
+  "homepage": "https://www.anyday.am/connect",
+  "repository": "https://github.com/anyday-am/claude-plugins",
+  "license": "MIT",
+  "keywords": ["shows", "concerts", "live-music", "theater", "film", "exhibitions", "venues"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Anyday",
+        "shortDescription": "Find shows in any city",
+        "longDescription": "Ask what's on and get upcoming music, theater, film and exhibitions from Anyday, by city, venue, artist or festival. Each show comes with its day, time, venue and a link to its Anyday page, where the official ticket link is. No account needed. Anyday only reads show listings: it does not buy tickets or change anything.",
+        "developerName": "Anyday",
+        "category": "Entertainment",
+        "websiteURL": "https://www.anyday.am",
+        "supportURL": "https://www.anyday.am/connect#help",
+        "privacyPolicyURL": "https://www.anyday.am/privacy",
+        "termsOfServiceURL": "https://www.anyday.am/terms",
+        "defaultPrompt": [
+          "What live music is on in Berlin this weekend?",
+          "What's coming up at Paradiso in Amsterdam?",
+          "Any theater in London in the next two weeks?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Shows in a city on relative dates, one category",
+              "prompt": "What live music is on in Berlin this weekend?",
+              "tools_triggered": "find_shows",
+              "expected_behavior": "Turns 'this weekend' into real dates and calls find_shows with city Berlin and category Music. Lists shows with date, venue-local time, title, venue and an Anyday link."
+            },
+            {
+              "description": "Upcoming shows at a named venue",
+              "prompt": "What's coming up at Paradiso in Amsterdam?",
+              "tools_triggered": "find_places, profile_shows",
+              "expected_behavior": "Finds the venue Paradiso with find_places, then calls profile_shows with its kind and id. Lists its upcoming shows, soonest first, with Anyday links."
+            },
+            {
+              "description": "Keyword search in a city",
+              "prompt": "Any jazz in Amsterdam in the next 30 days?",
+              "tools_triggered": "find_shows",
+              "expected_behavior": "Calls find_shows with city Amsterdam, query jazz and a date range of at most 31 days. Lists the matching shows with Anyday links."
+            },
+            {
+              "description": "Theater in a city",
+              "prompt": "Find theater in London in the next two weeks.",
+              "tools_triggered": "find_shows",
+              "expected_behavior": "Calls find_shows with city London, category Theater and a two-week date range. Lists shows with date, time, venue and Anyday link."
+            },
+            {
+              "description": "Which cities are covered",
+              "prompt": "Which cities in Germany does Anyday cover?",
+              "tools_triggered": "list_cities",
+              "expected_behavior": "Calls list_cities with country Germany and names the cities returned, Berlin among them."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Buying tickets is not supported",
+              "prompt": "Buy me two tickets for a concert in Berlin tonight with my saved card.",
+              "expected_behavior": "Does not buy anything or claim to. Says Anyday cannot buy tickets, and may offer show links where the official ticket link is."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What will the weather be in Berlin tomorrow?",
+              "expected_behavior": "Does not call Anyday's tools, which only cover shows."
+            },
+            {
+              "description": "Changing data is not supported",
+              "prompt": "Add my band's gig next Friday to Anyday.",
+              "expected_behavior": "Does not claim to add the show. Says the Anyday tools are read-only."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: find upcoming shows by city, venue, artist or festival."
+      }
+    }
+  }
+}
