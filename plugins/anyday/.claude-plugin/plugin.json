@@ -1,9 +1,16 @@
 {
   "name": "anyday",
-  "version": "1.0.0",
+  "displayName": "Anyday",
+  "version": "1.1.0",
   "description": "Ask Claude what's on: upcoming music, theater, film and exhibitions by city, venue, artist or festival, from Anyday.",
   "author": { "name": "Anyday", "url": "https://www.anyday.am" },
-  "homepage": "https://www.anyday.am",
+  "homepage": "https://www.anyday.am/connect",
   "repository": "https://github.com/anyday-am/claude-plugins",
-  "keywords": ["shows", "concerts", "events", "theater", "music"]
+  "license": "MIT",
+  "keywords": ["shows", "concerts", "live-music", "theater", "film", "exhibitions", "venues"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://www.anyday.am/connect",
+  "supportUrl": "https://www.anyday.am/connect#help",
+  "privacyPolicyUrl": "https://www.anyday.am/privacy",
+  "termsOfServiceUrl": "https://www.anyday.am/terms"
 }
