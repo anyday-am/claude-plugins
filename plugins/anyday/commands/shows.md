@@ -1,5 +1,5 @@
 ---
-description: What's on — upcoming shows from Anyday for a city, venue, artist or dates
+description: What's on — upcoming shows from Anyday by city, venue or artist
 argument-hint: "[city, venue or artist] [when]"
 ---
 
